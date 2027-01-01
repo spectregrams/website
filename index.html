@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Spectregrams</title>
-  <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -22,37 +21,41 @@
   </header>
 
   <div class="info-banner">
-    This project is currently under active development.
+    This project is currently under active development. See our progress in the <a href="https://github.com/orgs/spectregrams/projects/1" target="_blank">roadmap</a>.
   </div>
 
   <main>
     <section id="about">
       <h2>About us</h2>
-      <p>We're building Spectregrams: a global network of low-cost, narrowband FFT spectrometers for solar radio observations.</p>
+      <p>We're building Spectregrams: a global network of low-cost radio telescopes that observe the Sun.</p>
 
-      <p>Each node in the network observes a fraction of the total solar radio spectrum using an omnidirectional antenna, an off-the-shelf software-defined radio, and any Linux computer. Spectra produced by each node are timestamped and calibrated to solar flux units. 
-         These spectra are published and collated into a single broadband spectrogram per day. All nodes are coordinated by a central server, with the entire network easily reprogrammable at scale.</p>
-
+      <p>The network will observe the Sun at radio frequencies from 120 MHz to 200 MHz. It will provide:</p>
       <ul>
-        <li><strong>Consistent frontend:</strong> Every station uses identical components; the only differences being geography and the computer doing the DSP. The impact of local RFI is minimised through redundancy and geographic diversity of nodes.</li>
-        <li><strong>Calibrated data:</strong> The data produced by each station is calibrated to solar flux units, and so is easily comparable between stations and to other instruments outside the network.</li>
-        <li><strong>Consistent sampling:</strong> While each station may operate at a different centre frequency, the spectra they produce are synchronised in time and emplaced on a common grid in the frequency domain. The resulting broadband spectrogram will cover the frequency range of interest with no gaps at a fixed resolution in both the time and frequency domains.</li>
-        <li><strong>One file:</strong> The data is easily consumable as a single file, per day.</li>
+        <li><strong>Whole-Sun dynamic spectra</strong>, calibrated to solar flux units.</li>
+        <li><strong>Real-time burst detection and cataloguing</strong>.</li>
+        <li><strong>Imaging spectroscopy</strong> of solar radio bursts.</li>
       </ul>
 
-      <p>Powered by <a href="https://github.com/spectregrams/spectre" target="_blank">Spectre</a>.</p>
+      <p>Each telescope will have a simple half-wavelength dipole antenna, an off-the-shelf software-defined radio, and any Linux computer running our open-source software, <a href="https://github.com/spectregrams/spectre" target="_blank">Spectre</a>. It will observe one narrow band, and many telescopes together will cover the full frequency range. Every telescope will use the same design.</p>
+
+      <p>All data will be open to everyone:</p>
+      <ul>
+        <li><strong>Daily spectrogram:</strong> One FITS file per day that covers 24 hours. It will collate data from all telescopes.</li>
+        <li><strong>Telescope spectrograms:</strong> The individual spectrograms, as FITS files from each telescope.</li>
+        <li><strong>Burst catalogue:</strong> A list of detected bursts.</li>
+        <li><strong>Raw samples:</strong> The raw samples from each telescope during a burst, as binary files.</li>
+        <li><strong>Image cubes:</strong> FITS files for each burst, with one image for each time and frequency.</li>
+      </ul>
     </section>
 
     <section id="gallery">
-      <div class="carousel-wrapper">
-        <div class="carousel" id="carousel">
-          <img src="assets/spectrogram_1.png" alt="Spectrogram 1">
-          <img src="assets/spectrogram_2.png" alt="Spectrogram 2">
-          <img src="assets/spectrogram_3.png" alt="Spectrogram 3">
-          <img src="assets/spectrogram_4.png" alt="Spectrogram 4">
-        </div>
+      <h2>Gallery</h2>
+      <div class="gallery">
+        <a href="assets/spectrogram_1.png" style="--ratio: 2.11"><img src="assets/spectrogram_1.png" alt="Spectrogram 1"></a>
+        <a href="assets/spectrogram_2.png" style="--ratio: 1.52"><img src="assets/spectrogram_2.png" alt="Spectrogram 2"></a>
+        <a href="assets/spectrogram_3.png" style="--ratio: 1.93"><img src="assets/spectrogram_3.png" alt="Spectrogram 3"></a>
+        <a href="assets/spectrogram_4.png" style="--ratio: 0.94"><img src="assets/spectrogram_4.png" alt="Spectrogram 4"></a>
       </div>
-      <div class="carousel-dots" id="dots"></div>
     </section>
 
     <section id="blogs">
@@ -66,37 +69,13 @@
 
     <section id="contact">
       <h2>Get Involved</h2>
-      <p>Want to learn more or get involved?</p>
-      <div class="center-btn"><a href="mailto:jimmy@spectregrams.org" class="btn">Contact Us</a></div>
+      <p>Want to learn more or get involved? <a href="mailto:jimmy@spectregrams.org">Contact Us</a></p>
     </section>
   </main>
 
   <footer>
-    <img src="assets/spectre.png" alt="Spectregrams" class="logo">
     <span>Contact: <a href="mailto:jimmy@spectregrams.org">jimmy@spectregrams.org</a></span>
-    <a href="https://github.com/spectregrams" target="_blank" class="footer-github">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub" class="github-icon">
-      GitHub
-    </a>
+    <a href="https://github.com/spectregrams" target="_blank">GitHub</a>
   </footer>
-
-  <script>
-    const carousel = document.getElementById('carousel');
-    const imgs = carousel.querySelectorAll('img');
-    const dots = document.getElementById('dots');
-    let idx = 0;
-    imgs.forEach((_, i) => {
-      const d = document.createElement('span');
-      d.className = 'dot' + (i === 0 ? ' active' : '');
-      d.onclick = () => go(i);
-      dots.appendChild(d);
-    });
-    function go(i) {
-      idx = i;
-      carousel.style.transform = 'translateX(-' + (idx * 100) + '%)';
-      dots.querySelectorAll('.dot').forEach((d, j) => d.classList.toggle('active', j === idx));
-    }
-    setInterval(() => go((idx + 1) % imgs.length), 4000);
-  </script>
 </body>
 </html>
