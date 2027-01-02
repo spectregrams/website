@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Spectregrams</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -13,10 +14,11 @@
       <span class="brand">Spectregrams</span>
     </div>
     <nav>
-      <a href="#about">About</a>
+      <a href="#about">About us</a>
+      <a href="#pathfinder">Pathfinder with e-Callisto</a>
       <a href="#gallery">Gallery</a>
       <a href="#blogs">Blogs</a>
-      <a href="#contact">Contact</a>
+      <a href="#contact">Get Involved</a>
     </nav>
   </header>
 
@@ -46,6 +48,21 @@
         <li><strong>Raw samples:</strong> The raw samples from each telescope during a burst, as binary files.</li>
         <li><strong>Image cubes:</strong> FITS files for each burst, with one image for each time and frequency.</li>
       </ul>
+    </section>
+
+    <section id="pathfinder">
+      <h2>Pathfinder with e-Callisto</h2>
+      <p>As a pathfinder for Spectregrams, we built and operate UK-GLASGOW, a station in the international <a href="https://www.e-callisto.org" target="_blank" class="nowrap">e-Callisto</a> network. It has a half-wavelength dipole (<a href="#figure-1">Figure&nbsp;1</a>), an <span class="nowrap">RX-888 MK II</span> software-defined radio (SDR), and a <span class="nowrap">Raspberry Pi 5</span>. It observes 54–62&nbsp;MHz. The SDR works as a fast Fourier transform (FFT) spectrometer using <a href="https://github.com/spectregrams/spectre" target="_blank">Spectre</a>. By observing a narrow frequency range at fine resolution, it can resolve fine structure in solar radio bursts (<a href="#figure-2">Figure&nbsp;2</a>).</p>
+
+      <figure id="figure-1">
+        <img src="assets/antenna_uk_glasgow.jpeg" width="1376" height="1240" alt="Half-wavelength dipole on a mast in a garden">
+        <figcaption>Figure 1: Antenna of UK-GLASGOW, a half-wavelength dipole.</figcaption>
+      </figure>
+
+      <figure id="figure-2">
+        <video src="assets/uk_glasgow_burst_20260905.mp4" width="1200" height="800" autoplay muted loop playsinline controls aria-label="Spectrogram and spectrum of a solar radio burst observed by UK-GLASGOW"></video>
+        <figcaption>Figure 2: <i>Top</i>: Dynamic spectra of a Type II solar radio burst, observed on 2026-09-05 by UK-GLASGOW. Colour shows decibels above a pre-event background up to the <i>grey dashed line</i>. <i>Bottom</i>: the spectrum at the time of the <i>orange line</i>. The view then enlarges the <i>orange box</i>, where fine structures are visible. Toggle for optional audio.</figcaption>
+      </figure>
     </section>
 
     <section id="gallery">
